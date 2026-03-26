@@ -1,0 +1,16 @@
+{
+  "name": "jc-example-github",
+  "version": "1.0.0",
+  "description": "Example repository demonstrating GitHub Actions CI with TypeScript and pnpm",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.1.0"
+  }
+}

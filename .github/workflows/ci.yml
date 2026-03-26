@@ -1,0 +1,48 @@
+# Continuous Integration workflow
+# Runs on every push and pull request targeting the main branch.
+# Installs dependencies, type-checks, builds, and tests the project.
+
+name: CI
+
+# When to run this workflow
+on:
+  push:
+    branches: [main]        # Run on pushes to main
+  pull_request:
+    branches: [main]        # Run on PRs targeting main
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest  # Use the latest Ubuntu runner
+
+    steps:
+      # 1. Check out the repository so subsequent steps can access the code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Install pnpm — required before setup-node so caching can detect pnpm
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      # 3. Set up Node.js and enable the built-in pnpm dependency cache
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm          # Caches the pnpm store for faster installs
+
+      # 4. Install project dependencies
+      - name: Install dependencies
+        run: pnpm install
+
+      # 5. Type-check the source code without emitting files
+      - name: Lint (type-check)
+        run: pnpm run lint
+
+      # 6. Compile TypeScript to JavaScript in dist/
+      - name: Build
+        run: pnpm run build
+
+      # 7. Run the test suite
+      - name: Test
+        run: pnpm run test
